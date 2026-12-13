@@ -1,0 +1,36 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    private boolean bValid=true;
+    private TreeNode prev=null;
+
+    public boolean isValidBST(TreeNode root) {
+        inorder(root);
+        return bValid;
+    }
+    private void inorder(TreeNode root){
+        if(root!=null){
+            inorder(root.left);
+            int v1=root.val;
+            if(prev!=null && root.val<=prev.val){
+                bValid=false;
+                return;
+            }
+            prev=root;
+            inorder(root.right);
+        }
+    }
+}
