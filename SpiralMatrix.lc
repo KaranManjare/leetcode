@@ -1,0 +1,27 @@
+class Solution {
+    public List<Integer> spiralOrder(int[][] arr) {
+        List<Integer> al=new ArrayList<>();
+        int l=0, r=arr[0].length;
+        int top=0, bottom=arr.length;
+        while (l<r && top<bottom) {
+            for (int i=l;i<r;i++) {//left to right
+                al.add(arr[top][i]);
+            }
+            top++;
+            for (int i=top;i<bottom;i++) {//top to bottom
+                al.add(arr[i][r-1]);
+            }
+            r--;
+            if (!(l<r && top<bottom)) break;
+            for (int i=r-1;i>=l;i--) {//right to left
+                al.add(arr[bottom-1][i]);
+            }
+            bottom--;
+            for (int i=bottom-1;i>=top;i--) {//bottom to top
+                al.add(arr[i][l]);
+            }
+            l++;
+        }
+        return al;
+    }
+}
